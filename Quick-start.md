@@ -52,7 +52,7 @@ Please make sure there is at least one RCP root to the target source to get the 
 In the `Project Stureture View`, right-click to select Module, click `Add frameworks support...` in the menu, and check `Eclipse PDE Partial` framework support  
 在`项目结构视图`中，右键选中模块，点击菜单中的`添加框架支持...`，勾选`Eclipse PDE Partial`框架支持  
 
-  > If you need support for other languages such as Kotlin, please add the corresponding framework support yourself, and download the Bundle Jar from the [Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html)Web and add it to `Eclipse Target`   
+  > If you need support for other languages such as Kotlin, please add the corresponding framework support yourself, and download the Bundle Jar from the [Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html) Web and add it to `Eclipse Target`   
   > 如需Kotlin等其他语言支持，也请自行添加对应的框架支持，并在[Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html)Web中下载Bundle Jar并添加到`Eclipse Target`中  
   
   > If there is no `META-INF/MANIFEST.MF` file under Module Root, the plugin will automatically create this file and create `plugin.xml` under Module Root  
