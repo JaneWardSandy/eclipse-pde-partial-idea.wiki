@@ -104,8 +104,8 @@ Edit the `plugin.xml` or `fragment.xml` file, the dynamic `XML Schema` is provid
 
 ## Resovle Manifest 重新解析Manifest文件
 
-Open the `MANIFEST.MF` file, add `Require-Bundle` or adjust its version and order, or add `Bundle-ClassPath` content, you need to synchronize the library dependencies of the Module, right-click in the editor, and click the menu `Resolve Manifest` button, this action will perform [Resolve workspace 重新解析工作空间](#resolve-workspace-重新解析工作空间) steps 4-8  
-打开`MANIFEST.MF`文件，新增了`Require-Bundle`或调整了其版本、顺序，或新增了`Bundle-ClassPath`内容，需要同步模块的库依赖，在编辑器中右键，点击菜单中`Resolve Manifest`按钮，该动作会执行[Resolve workspace 重新解析工作空间](#resolve-workspace-重新解析工作空间)步骤4-8  
+Open the `MANIFEST.MF` file, add `Require-Bundle` or adjust its version and order, or add `Bundle-ClassPath` content, you need to synchronize the library dependencies of the Module, right-click in the editor, and click the menu `Resolve Manifest` button, this action will perform [Resolve workspace](#resolve-workspace-重新解析工作空间) steps 4-8  
+打开`MANIFEST.MF`文件，新增了`Require-Bundle`或调整了其版本、顺序，或新增了`Bundle-ClassPath`内容，需要同步模块的库依赖，在编辑器中右键，点击菜单中`Resolve Manifest`按钮，该动作会执行[重新解析工作空间](#resolve-workspace-重新解析工作空间)步骤4-8  
 
 ## Run/Debug the application 运行/调试应用程序
 
@@ -120,5 +120,5 @@ In the [Run/Debug Configurations](https://www.jetbrains.com/help/idea/2022.1/run
 `Artifacts` compilation using IDEA's build system, other JVM language compilation support provided by IDEA  
 使用IDEA的构建系统进行`部署`编译，由IDEA提供的其他JVM语言编译支持  
 
-Select `Build > Build Artifacts...` in the menu, select the corresponding `Artifacts` in the pop-up menu to package, see [Project Structure](https://www.jetbrains.com/help/idea for the file path after packaging /2022.1/project-settings-and-structure.html) the `Output Directory` path set in the `Project Settings > Artifacets` page of the dialog  
+Select `Build > Build Artifacts...` in the menu, select the corresponding `Artifacts` in the pop-up menu to package, see [Project Structure](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html) the `Output Directory` path set in the `Project Settings > Artifacets` page of the dialog  
 在菜单中选择`构建 > 构建工件...`，在弹出菜单中选择对应的`部署`进行打包，打包后文件路径见[Project Structure](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html)对话框中`项目设置 > 部署`页中设置的`输出目录`路径
