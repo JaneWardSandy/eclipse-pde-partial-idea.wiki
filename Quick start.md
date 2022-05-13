@@ -67,11 +67,23 @@ Please select the **JVM-based development language** (such as Java, Kotlin, etc.
   
 ## Coding 编写代码
 
-正常编写代码，根据IDEA弹出的`Inspection`完成自动添加`Require-Bundle`或`Imported-Package`  
+正常编写代码（Java、Kotlin等），根据IDEA弹出的`Inspection`完成自动添加`Require-Bundle`或`Imported-Package`  
+
+编辑`MANIFEST.MF`文件，根据提示完成对应内容编写，`Require-Bundle`可点击跳转至目标Bundle的`MANIFEST.MF`文件，更多自动完成功能见MANIFEST.MF(帮助页未完成)  
+
+编辑`plugin.xml`或`fragment.xml`文件，动态`XML Schema`由对应Bundle的`source.jar`提供，扩展点在解析目标平台Bundle时完成解析  
+
+  > 如无对应扩展点的Schema自动提示，请检查是否提供该扩展点的Bundle是否提供了相同版本的`source jar`及其jar内包含exsd文件，如版本不对应，可在目标平台`contents`页调整绑定  
 
 ## Resovle Manifest 重新解析Manifest文件
 
 打开`MANIFEST.MF`文件，新增了`Require-Bundle`或调整了其版本、顺序，或新增了`Bundle-ClassPath`内容，需要同步Module的库依赖，在编辑器中右键，点击菜单中`Resolve Manifest`按钮，该动作会执行[Resolve workspace 重新解析工作空间](#resolve-workspace-重新解析工作空间)步骤4-8  
+
+## Run/Debug the application 运行/调试应用程序
+
+在[Run/Debug Configurations](https://www.jetbrains.com/help/idea/2022.1/run-debug-configuration.html)页中，添加`Eclipse Application Partial`或`Eclipse Application Remote Partial`，选择运行的产品/应用程序后进行运行  
+
+  > `Eclipse Application Remote Partial`需要`Wishes-Launcher`远程启动程序协助进行远程调试，通过RMI进行调试配置文件生成和启动，通过JDWP进行远程调试。当前最后一个`Wishes-Launcher`版本为[v1.3.4](https://github.com/JaneWardSandy/eclipse-pde-partial-idea/releases/tag/v1.3.4)
 
 ## Packaging Jar file 打包Jar文件
 
