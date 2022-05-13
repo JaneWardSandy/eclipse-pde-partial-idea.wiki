@@ -26,4 +26,55 @@ Please select the **JVM-based development language** (such as Java, Kotlin, etc.
 
 ## Setup target platform 设置目标平台
 
-进入[首选项](https://www.jetbrains.com/help/idea/2022.1/configuring-project-and-ide-settings.html)对话框，展开`Languages & Frameworks > Eclipse Target`
+进入[首选项](https://www.jetbrains.com/help/idea/2022.1/configuring-project-and-ide-settings.html)对话框，展开`Languages & Frameworks > Eclipse Target`，在`Target`页中，通过工具栏`+`按钮添加目标依赖文件夹  
+
+目前插件支持以下类型的依赖来源：  
+
+  * 含OSGI/Bundle Jar文件的文件夹  
+  * Eclipse RCP根目录（plugins文件夹上一层）  
+  * 基于P2的Eclipse RCP根目录（plugins文件夹的上一层）
+
+请确保至少存在一个RCP根目录到目标来源，以获得启动器Jar（org.eclipse.equinox.launcher_version.jar）来支持启动调试  
+
+  > 如果目标来源内Bundle数量或对象发生变化，可点击工具栏`Reload`按钮进行重新加载  
+
+## Add frameworks support 添加框架支持
+
+在Project Stureture View中，右键选中Module，点击菜单中的`Add frameworks support...`，勾选`Eclipse PDE Partial`框架支持  
+
+  > 如需Kotlin等其他语言支持，也请自行添加对应的框架支持，并在[Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html)Web中下载Bundle Jar并添加到`Eclipse Target`中  
+  
+  > 如果Module Root下没有`META-INF/MANIFEST.MF`文件，插件将自动创建该文件，并在Module Root下创建`plugin.xml`  
+
+## Resolve workspace 重新解析工作空间
+
+在`Project Stureture View`任意节点右键，点击菜单中的`Resolve Worksapce`，该动作会执行以下动作：  
+
+  1.重新解析目标平台的Bundle及其依赖树  
+  2. 添加全局库  
+  3. 解析每个添加了`Eclipse PDE Partial`框架支持的Module的`MANIFEST.MF`文文件  
+  4. 为Module添加`MANIFEST.MF`中`Require-Bundle`中设置的库依赖和Module间依赖  
+  5. 为Module添加`MANIFEST.MF`中`Bundle-ClassPath`中设置到运行时库依赖  
+  6. 为Module添加`build.properties`中设置的库依赖  
+  7. 调整依赖顺序  
+  8. 新建或修正Artifacts打包Jar的内容和资源复制  
+
+## Change binary output for packaging 调整打包时直接复制的资源
+
+进入[Project Structure](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html)对话框，切换至`Project Settings > Facets`页，选择目标Module的`Eclipse PDE Partial`，调整`Binary Output`列表中勾选内容，插件会自动调整`Artifacts`中直接复制的资源  
+
+  > 不在`Project Stureture View`中使用`Mark Directory as > Resources Root`来使IDEA在打包Artifacts时自动复制资源，是因为IDEA只复制目录下内容而不包含该目录，而Eclipse RCP在调试时是直接读取Module Root下结构内容，因此无法调整文件夹结构来使用IDEA提供的功能  
+  
+## Coding 编写代码
+
+正常编写代码，根据IDEA弹出的`Inspection`完成自动添加`Require-Bundle`或`Imported-Package`  
+
+## Resovle Manifest 重新解析Manifest文件
+
+打开`MANIFEST.MF`文件，新增了`Require-Bundle`或调整了其版本、顺序，或新增了`Bundle-ClassPath`内容，需要同步Module的库依赖，在编辑器中右键，点击菜单中`Resolve Manifest`按钮，该动作会执行[Resolve workspace 重新解析工作空间](#resolve-workspace-重新解析工作空间)步骤4-8  
+
+## Packaging Jar file 打包Jar文件
+
+使用IDEA的构建系统进行`Artifacts`编译，由IDEA提供的其他JVM语言编译支持  
+
+在菜单中选择`Build > Build Artifacts...`，在弹出菜单中选择对应的`Artifacts`进行打包，打包后文件路径见[Project Structure](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html)对话框中`Project Settings > Artifacets`页中设置的`Output Directory`路径
