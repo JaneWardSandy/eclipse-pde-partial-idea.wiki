@@ -52,7 +52,7 @@ Please make sure there is at least one RCP root to the target source to get the 
 In the `Project Stureture View`, right-click to select Module, click `Add frameworks support...` in the menu, and check `Eclipse PDE Partial` framework support  
 在`项目结构视图`中，右键选中模块，点击菜单中的`添加框架支持...`，勾选`Eclipse PDE Partial`框架支持  
 
-  > If you need support for other languages such as Kotlin, please add the corresponding framework support yourself, and download the Bundle Jar from the [Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html)Web and add it to `Eclipse Target`  
+  > If you need support for other languages such as Kotlin, please add the corresponding framework support yourself, and download the Bundle Jar from the [Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html)Web and add it to `Eclipse Target`   
   > 如需Kotlin等其他语言支持，也请自行添加对应的框架支持，并在[Kotlin and OSGI](https://kotlinlang.org/docs/kotlin-osgi.html)Web中下载Bundle Jar并添加到`Eclipse Target`中  
   
   > If there is no `META-INF/MANIFEST.MF` file under Module Root, the plugin will automatically create this file and create `plugin.xml` under Module Root  
@@ -63,26 +63,26 @@ In the `Project Stureture View`, right-click to select Module, click `Add framew
 Right-click any node in the `Project Stureture View` and click `Resolve Worksapce` in the menu. This action will perform the following actions:  
 在`项目结构视图`任意节点右键，点击菜单中的`Resolve Worksapce`，该动作会执行以下动作：  
 
-  _1._ Resolve the target platform's Bundle and its dependency tree  
-  _1._ 重新解析目标平台的Bundle及其依赖树  
-  _2._ Add a global library  
-  _2._ 添加全局库  
-  _3._ Parse the `MANIFEST.MF` file for each Module that adds support for the `Eclipse PDE Partial` framework  
-  _3._ 解析每个添加了`Eclipse PDE Partial`框架支持的模块的`MANIFEST.MF`文文件  
-  _4._ Add the library dependencies and inter-Module dependencies set in `Require-Bundle` in `MANIFEST.MF` to the Module  
-  _4._ 为模块添加`MANIFEST.MF`中`Require-Bundle`中设置的库依赖和模块间依赖  
-  _5._ Add the settings in `Bundle-ClassPath` in `MANIFEST.MF` to the runtime library dependency for Module  
-  _5._ 为模块添加`MANIFEST.MF`中`Bundle-ClassPath`中设置到运行时库依赖  
-  _6._ Add library dependencies set in `build.properties` to Module  
-  _6._ 为模块添加`build.properties`中设置的库依赖  
-  _7._ Adjust the order of dependencies  
-  _7._ 调整依赖顺序  
-  _8._ Create or modify the content and resources of the Artifacts packaged Jar  
-  _8._ 新建或修正部署打包Jar的内容和资源复制  
+  1. Resolve the target platform's Bundle and its dependency tree  
+     重新解析目标平台的Bundle及其依赖树  
+  2. Add a global library  
+     添加全局库  
+  3. Parse the `MANIFEST.MF` file for each Module that adds support for the `Eclipse PDE Partial` framework  
+     解析每个添加了`Eclipse PDE Partial`框架支持的模块的`MANIFEST.MF`文文件  
+  4. Add the library dependencies and inter-Module dependencies set in `Require-Bundle` in `MANIFEST.MF` to the Module  
+     为模块添加`MANIFEST.MF`中`Require-Bundle`中设置的库依赖和模块间依赖  
+  5. Add the settings in `Bundle-ClassPath` in `MANIFEST.MF` to the runtime library dependency for Module  
+     为模块添加`MANIFEST.MF`中`Bundle-ClassPath`中设置到运行时库依赖  
+  6. Add library dependencies set in `build.properties` to Module  
+     为模块添加`build.properties`中设置的库依赖  
+  7. Adjust the order of dependencies  
+     调整依赖顺序  
+  8. Create or modify the content and resources of the Artifacts packaged Jar  
+     新建或修正部署打包Jar的内容和资源复制  
 
 ## Change binary output for packaging 调整打包时直接复制的资源
 
-Enter the [Project Structure](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html) dialog, switch to the `Project Settings > Facets` page, select the ` of the target Module Eclipse PDE Partial`, adjust the checked content in the `Binary Output` list, the plugin will automatically adjust the resources copied directly in `Artifacts`  
+Enter the [Project Structure](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html) dialog, switch to the `Project Settings > Facets` page, select the `Eclipse PDE Partial` of the target Module, adjust the checked content in the `Binary Output` list, the plugin will automatically adjust the resources copied directly in `Artifacts`   
 进入[项目结构](https://www.jetbrains.com/help/idea/2022.1/project-settings-and-structure.html)对话框，切换至`项目设置 > Facets`页，选择目标Module的`Eclipse PDE Partial`，调整`Binary Output`列表中勾选内容，插件会自动调整`部署`中直接复制的资源  
 
   > Do not use `Mark Directory as > Resources Root` in `Project Stureture View` to make IDEA automatically copy resources when packaging Artifacts, because IDEA only copies the contents of the directory and does not include the directory, and Eclipse RCP directly when debugging Read the content of the structure under the Module Root, so the folder structure cannot be adjusted to use the functions provided by IDEA  
