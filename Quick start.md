@@ -7,9 +7,9 @@ You can get the plugin project from the following sources(Normal JVM project):
 你可以从以下来源获得插件项目（普通JVM项目）：  
 
   * File > New > Project/Module...  
-  * 文件 > 新建 > 新建项目/模块...  
+    文件 > 新建 > 新建项目/模块...  
   * File > New > Project/Module from Existing Sources...  
-  * 文件 > 新建 > 从现有源项目/模块…. 
+    文件 > 新建 > 从现有源项目/模块…. 
     > In the Import Project/Module dialog, select `Create Project/Module from Existing Source Project/Module`.  
     > 在导入项目/模块对话框中，请选择`从现有源项目/模块创建项目/模块`.  
 
@@ -17,7 +17,7 @@ You can get the plugin project from the following sources(Normal JVM project):
     > 在检测库对话框中，请取消勾选所有库.   
     
   * File > Open...  
-  * 文件 > 打开...  
+    文件 > 打开...  
     > 
  
 Please select the **JVM-based development language** (such as Java, Kotlin, etc.) as the language, and use **`IntelliJ`** as the build system (Maven and Gradle are currently not supported)  
@@ -35,11 +35,11 @@ The plugin currently supports the following types of dependency sources:
 目前插件支持以下类型的依赖来源：  
 
   * Folder with OSGI/Bundle Jar files  
-  * 含OSGI/Bundle Jar文件的文件夹  
+    含OSGI/Bundle Jar文件的文件夹  
   * Eclipse RCP root directory (one level above the plugins folder)  
-  * Eclipse RCP根目录（plugins文件夹上一层）  
+    Eclipse RCP根目录（plugins文件夹上一层）  
   * P2-based Eclipse RCP root directory (one level above the plugins folder)  
-  * 基于P2的Eclipse RCP根目录（plugins文件夹的上一层）
+    基于P2的Eclipse RCP根目录（plugins文件夹的上一层）
 
 Please make sure there is at least one RCP root to the target source to get the launcher Jar (org.eclipse.equinox.launcher_version.jar) to support launcher debugging  
 请确保至少存在一个RCP根目录到目标来源，以获得启动器Jar（org.eclipse.equinox.launcher_version.jar）来支持启动调试  
@@ -112,8 +112,8 @@ Open the `MANIFEST.MF` file, add `Require-Bundle` or adjust its version and orde
 In the [Run/Debug Configurations](https://www.jetbrains.com/help/idea/2022.1/run-debug-configuration.html) page, add `Eclipse Application Partial` or `Eclipse Application Remote Partial`, select run after running the product/application  
 在[Run/Debug Configurations](https://www.jetbrains.com/help/idea/2022.1/run-debug-configuration.html)页中，添加`Eclipse Application Partial`或`Eclipse Application Remote Partial`，选择运行的产品/应用程序后进行运行  
 
-  > `Eclipse Application Remote Partial` requires the `Wishes-Launcher` remote launcher to assist in remote debugging, debug configuration file generation and launch through RMI, and remote debugging through JDWP. The current last `Wishes-Launcher` version is [v1.3.4](https://github.com/JaneWardSandy/eclipse-pde-partial-idea/releases/tag/v1.3.4)  
-  > `Eclipse Application Remote Partial`需要`Wishes-Launcher`远程启动程序协助进行远程调试，通过RMI进行调试配置文件生成和启动，通过JDWP进行远程调试。当前最后一个`Wishes-Launcher`版本为[v1.3.4](https://github.com/JaneWardSandy/eclipse-pde-partial-idea/releases/tag/v1.3.4)
+  > `Eclipse Application Remote Partial` requires the `Wishes-Launcher` remote launcher to assist in remote debugging, debug configuration file generation and launch through RMI, and remote debugging through JDWP. The current last `Wishes-Launcher` available for download version is [v1.3.4](https://github.com/JaneWardSandy/eclipse-pde-partial-idea/releases/tag/v1.3.4)  
+  > `Eclipse Application Remote Partial`需要`Wishes-Launcher`远程启动程序协助进行远程调试，通过RMI进行调试配置文件生成和启动，通过JDWP进行远程调试。当前可下载的最后一个`Wishes-Launcher`版本为[v1.3.4](https://github.com/JaneWardSandy/eclipse-pde-partial-idea/releases/tag/v1.3.4)
 
 ## Packaging Jar file 打包Jar文件
 
