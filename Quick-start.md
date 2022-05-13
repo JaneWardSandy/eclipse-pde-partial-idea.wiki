@@ -21,7 +21,7 @@ You can get the plugin project from the following sources(Normal JVM project):
     > 
  
 Please select the **JVM-based development language** (such as Java, Kotlin, etc.) as the language, and use **`IntelliJ`** as the build system (Maven and Gradle are currently not supported)  
-语言请选择**JVM系的开发语言**（如Java、Kotlin等），构建系统请使用**`IntelliJ`**（目前不支持Maven和Gradle）  
+语言请选择**JVM系的开发语言**（如Java、Kotlin等），构建系统请使用 **`IntelliJ`**（目前不支持Maven和Gradle）  
 
   > For more project preprocessing and requirements, see the project configuration page (incomplete)  
   > 更多项目预先处理和要求，见项目配置页（未完成）  
