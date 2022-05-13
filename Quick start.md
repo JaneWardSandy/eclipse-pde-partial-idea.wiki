@@ -1,5 +1,5 @@
-This guide gets you started with `Eclipse PDE Partial` with a simple working example.  
-本指南通过一个简单的工作示例让您开始使用`Eclipse PDE Partial`。  
+This guide gets you started with `Eclipse PDE Partial` with a simple working [[example|assets/eclipse_pde_partial_demo.zip]].  
+本指南通过一个简单的工作[[示例|assets/eclipse_pde_partial_demo.zip]]让您开始使用`Eclipse PDE Partial`。  
 
 ## Open in IDEA 在IDEA打开目标
 
